@@ -113,7 +113,6 @@
 </head>
 <body>
 
-    <!-- حاوية الطباعة المخصصة لورق A4 -->
     <div id="printableArea"></div>
 
     <!-- بوابة الدخول -->
@@ -201,10 +200,8 @@
                 <h3 style="margin:0;color:#1e3a8a;font-weight:900;"><i class="fa-solid fa-sliders"></i> لوحة تحكم المستر — إدارة المذكرات والامتحانات وبنك الأسئلة والقوانين</h3>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <button type="button" id="exportDataBtn" class="btn-outline"><i class="fa-solid fa-download"></i> تصدير نسخة</button>
-                    <label class="btn-outline" style="margin:0;">
-                        <i class="fa-solid fa-upload"></i> استيراد نسخة
-                        <input type="file" id="importDataInput" accept=".json" style="display:none;">
-                    </label>
+                    <button type="button" id="importDataBtn" class="btn-outline"><i class="fa-solid fa-upload"></i> استيراد نسخة</button>
+                    <input type="file" id="importDataInput" accept=".json" class="hidden">
                     <button type="button" id="closeDashboardBtn" class="btn-dark">إغلاق اللوحة</button>
                 </div>
             </div>
@@ -231,7 +228,4 @@
                 </select>
                 <input type="text" id="lessonTopicInput" class="field" style="margin:0;text-align:right;" placeholder="الفرع أو الوحدة (الترم الأول ٢٠٢٦)..." required>
                 <input type="url" id="lessonPdfInput" class="field" style="margin:0;text-align:right;" placeholder="رابط المذكرة PDF (جوجل درايف أو مباشر)...">
-                <input type="url" id="lessonVideoInput" class="field" style="margin:0;text-align:right;" placeholder="رابط فيديو الشرح (يوتيوب - اختياري)...">
-                <input type="text" id="lessonNotesInput" class="field" style="margin:0;text-align:right;grid-column:1/-1;" placeholder="ملخص شامل لمحتوى المذكرة من المنهج..." required>
-                <input type="text" id="quizQuestionInput" class="field" style="margin:0;text-align:right;grid-column:1/-1;" placeholder="سؤال اختبار سريع على المذكرة..." required>
-                <input type="
+                <input type="url" id="lessonVideoInput" class="field" style="margin
