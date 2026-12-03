@@ -3,29 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة المستر أحمد جمال الديب - أستاذ الرياضيات</title>
+    <title>منصة المستر أحمد جمال الديب - أستاذ الرياضيات والإحصاء</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
         body { margin: 0; background: #f8fafc; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
         .hidden { display: none !important; }
-        .container { max-width: 1150px; margin: 0 auto; padding: 0 16px; width: 100%; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; width: 100%; }
 
         /* بوابة الدخول */
-        #studentAuthGate { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 16px; }
-        .auth-card { background: #fff; border-radius: 24px; width: 100%; max-width: 430px; padding: 28px; box-shadow: 0 25px 50px rgba(0,0,0,0.35); text-align: center; border: 3px solid rgba(217, 119, 6, 0.35); }
+        #studentAuthGate { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.93); z-index: 900; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .auth-card { background: #fff; border-radius: 24px; width: 100%; max-width: 440px; padding: 28px; box-shadow: 0 25px 50px rgba(0,0,0,0.4); text-align: center; border: 3px solid rgba(217, 119, 6, 0.35); }
         .icon-circle { width: 64px; height: 64px; border-radius: 50%; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 24px; }
         .title-primary { color: #1e3a8a; font-weight: 900; font-size: 22px; margin: 0 0 6px; }
-        .subtitle { color: #64748b; font-size: 13px; margin: 0 0 20px; }
+        .subtitle { color: #64748b; font-size: 13px; margin: 0 0 18px; line-height: 1.6; }
         .field { width: 100%; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 700; text-align: center; margin-bottom: 10px; outline: none; background: #fff; }
         .field:focus { border-color: #d97706; }
         .btn-gold { width: 100%; background: #d97706; color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s; }
         .btn-gold:hover { background: #b45309; }
-        .btn-blue { background: #1e3a8a; color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .btn-blue { background: #1e3a8a; color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
         .btn-blue:hover { background: #172554; }
+        .btn-green { background: #15803d; color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-green:hover { background: #166534; }
+        .btn-outline { background: #fff; color: #1e3a8a; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
         .btn-dark { background: #1e293b; color: #fbbf24; border: 1px solid #334155; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .btn-red { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
         .error-msg { color: #dc2626; font-size: 12px; font-weight: 800; margin-top: 10px; }
+        .ok-msg { color: #15803d; font-size: 12px; font-weight: 800; margin-top: 8px; }
 
         /* الهيدر */
         header { background: #0f172a; color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
@@ -37,501 +42,27 @@
 
         /* المحتوى */
         main { padding: 28px 0; flex: 1; }
-        .hero { background: linear-gradient(to left, #1e3a8a, #0f172a); color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
-        .stats { display: flex; gap: 12px; }
-        .stat-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 14px 20px; text-align: center; min-width: 100px; }
-        .stat-num { font-size: 28px; font-weight: 900; }
+        .hero { background: linear-gradient(to left, #1e3a8a, #0f172a); color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+        .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+        .stat-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 14px 18px; text-align: center; min-width: 100px; }
+        .stat-num { font-size: 26px; font-weight: 900; }
 
-        .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+        .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; background: #fff; padding: 10px; border-radius: 18px; border: 1px solid #e2e8f0; }
+        .nav-tab { background: #f1f5f9; color: #334155; border: none; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+        .nav-tab.active { background: #1e3a8a; color: #fff; }
+
+        .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .sub-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
         .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-        .tags { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+        .tags { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
         .tag-blue { background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
         .tag-gold { background: #fffbeb; color: #b45309; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+        .tag-green { background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+        .formula-box { background: #f1f5f9; border-right: 4px solid #d97706; border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 14px; font-weight: 800; color: #0f172a; direction: ltr; text-align: left; }
 
         /* لوحة التحكم والمودال */
         .panel { background: #fff; border: 2px solid #f59e0b; border-radius: 24px; padding: 22px; margin-bottom: 28px; }
-        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
-        .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 420px; padding: 24px; position: relative; }
-        .close-x { position: absolute; left: 16px; top: 14px; background: none; border: none; font-size: 20px; color: #64748b; cursor: pointer; font-weight: 900; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: right; }
-        th { background: #f1f5f9; font-weight: 800; }
-        footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 16px; font-size: 12px; }
-    </style>
-</head>
-<body>
-
-    <!-- بوابة دخول الطلاب -->
-    <div id="studentAuthGate">
-        <div class="auth-card">
-            <div class="icon-circle"><i class="fa-solid fa-graduation-cap"></i></div>
-            <h2 class="title-primary">منصة المستر أحمد جمال الديب</h2>
-            <p class="subtitle">أدخل بياناتك وكلمة المرور للدخول (الكود: 2026)</p>
-
-            <input type="text" id="studentNameInput" class="field" placeholder="اسم الطالب الرباعي...">
-            <input type="tel" id="studentPhoneInput" class="field" placeholder="رقم الهاتف (واتساب)...">
-            <select id="studentStageInput" class="field">
-                <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
-                <option value="المرحلة الثانوية">المرحلة الثانوية</option>
-            </select>
-            <input type="password" id="studentPassInput" class="field" placeholder="كلمة المرور السرية (2026)...">
-
-            <button type="button" id="studentLoginBtn" class="btn-gold">تسجيل الدخول للمنصة</button>
-            <p id="studentAuthError" class="error-msg hidden"></p>
-
-            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <button type="button" id="openTeacherBtn" style="background:none;border:none;color:#1e3a8a;font-weight:800;font-size:12px;cursor:pointer;">
-                    <i class="fa-solid fa-user-shield"></i> دخول لوحة تحكم المستر
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- الشريط العلوي -->
-    <header>
-        <div class="container header-flex">
-            <div class="brand">
-                <div class="brand-box"><i class="fa-solid fa-square-root-variable"></i></div>
-                <div>
-                    <div style="font-weight: 900; font-size: 18px;">منصة المستر أحمد جمال الديب</div>
-                    <div style="font-size: 11px; color: #fbbf24; font-weight: 700;">أستاذ الرياضيات</div>
-                </div>
-            </div>
-            <div class="actions">
-                <span id="activeStudentBadge" class="badge hidden"></span>
-                <button type="button" id="headerTeacherBtn" class="btn-blue"><i class="fa-solid fa-lock"></i> لوحة تحكم المستر</button>
-                <button type="button" id="logoutBtn" class="btn-dark"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="container">
-        <section class="hero">
-            <div style="max-width: 640px;">
-                <h1 style="margin: 0 0 10px; font-size: 28px; font-weight: 900;">أهلاً بك في منصة المستر <span style="color:#fbbf24;">أحمد جمال الديب</span></h1>
-                <p style="margin: 0; font-size: 14px; color: #e2e8f0; line-height: 1.7;">
-                    شرح مبسط للدروس والاختبارات التفاعلية في الجبر، الهندسة، التفاضل، وحساب المثلثات.
-                </p>
-            </div>
-            <div class="stats">
-                <div class="stat-box">
-                    <div style="font-size: 11px; color: #fde68a; font-weight: 700;">الدروس</div>
-                    <div id="lessonsCountDisplay" class="stat-num">0</div>
-                </div>
-                <div class="stat-box">
-                    <div style="font-size: 11px; color: #fde68a; font-weight: 700;">الطلاب</div>
-                    <div id="studentsCountDisplay" class="stat-num">0</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- لوحة تحكم المستر -->
-        <section id="teacherDashboard" class="panel hidden">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                <h3 style="margin:0;color:#1e3a8a;font-weight:900;">لوحة تحكم المستر — إضافة درس ومتابعة الطلاب</h3>
-                <button type="button" id="closeDashboardBtn" class="btn-dark">إغلاق اللوحة</button>
-            </div>
-
-            <form id="addLessonForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:20px;">
-                <input type="text" id="lessonTitleInput" class="field" style="margin:0;text-align:right;" placeholder="عنوان الدرس..." required>
-                <select id="lessonStageInput" class="field" style="margin:0;">
-                    <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
-                    <option value="المرحلة الثانوية">المرحلة الثانوية</option>
-                </select>
-                <input type="text" id="lessonTopicInput" class="field" style="margin:0;text-align:right;" placeholder="الفرع (جبر، هندسة، تفاضل)..." required>
-                <input type="text" id="lessonNotesInput" class="field" style="margin:0;text-align:right;" placeholder="ملخص الدرس..." required>
-                <button type="submit" class="btn-blue" style="padding:12px;">نشر الدرس</button>
-            </form>
-
-            <h4 style="margin:0 0 10px;font-weight:800;color:#1e3a8a;">الطلاب المسجلون:</h4>
-            <div style="overflow-x:auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الاسم</th>
-                            <th>الهاتف</th>
-                            <th>المرحلة</th>
-                            <th>آخر دخول</th>
-                            <th>الاختبارات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentsTableBody"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- الدروس -->
-        <section>
-            <div class="section-head">
-                <h3 style="margin:0;color:#1e3a8a;font-weight:900;">المحاضرات والشروحات</h3>
-                <div style="display:flex;gap:8px;">
-                    <button type="button" class="btn-blue filter-btn" data-stage="الكل">الكل</button>
-                    <button type="button" class="btn-dark filter-btn" data-stage="المرحلة الإعدادية">الإعدادية</button>
-                    <button type="button" class="btn-dark filter-btn" data-stage="المرحلة الثانوية">الثانوية</button>
-                </div>
-            </div>
-            <div id="lessonsGrid" class="grid"></div>
-        </section>
-    </main>
-
-    <!-- نافذة دخول المستر -->
-    <div id="passwordModal" class="modal-bg hidden">
-        <div class="modal-box">
-            <button type="button" id="closeTeacherModalBtn" class="close-x">&times;</button>
-            <h3 style="margin:0 0 14px;text-align:center;color:#1e3a8a;font-weight:900;">تسجيل دخول المستر</h3>
-            <input type="text" id="teacherUsernameInput" class="field" value="eldeeb" placeholder="اسم المستخدم">
-            <input type="password" id="teacherPassInput" class="field" placeholder="كلمة المرور (eldeeb2026)">
-            <button type="button" id="teacherLoginSubmitBtn" class="btn-blue" style="width:100%;padding:12px;">دخول لوحة التحكم</button>
-            <p id="teacherAuthError" class="error-msg hidden" style="text-align:center;"></p>
-        </div>
-    </div>
-
-    <!-- نافذة الدرس والاختبار -->
-    <div id="lessonModal" class="modal-bg hidden">
-        <div class="modal-box" style="max-width:520px;">
-            <button type="button" id="closeLessonModalBtn" class="close-x">&times;</button>
-            <div id="lessonModalBadge" class="tag-gold" style="display:inline-block;margin-bottom:8px;"></div>
-            <h3 id="lessonModalTitle" style="margin:0 0 8px;color:#1e3a8a;font-weight:900;"></h3>
-            <p id="lessonModalNotes" style="margin:0 0 16px;font-size:14px;line-height:1.6;"></p>
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
-                <div style="font-weight:800;font-size:13px;color:#1e3a8a;margin-bottom:8px;">سؤال تدريبي:</div>
-                <div id="quizQuestionText" style="font-weight:700;font-size:14px;margin-bottom:10px;"></div>
-                <div id="quizOptionsBox" style="display:flex;flex-direction:column;gap:8px;"></div>
-                <div id="quizResultText" class="hidden" style="margin-top:10px;font-size:12px;font-weight:800;padding:8px;border-radius:8px;"></div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        جميع الحقوق محفوظة © 2026 — منصة المستر أحمد جمال الديب لأستاذ الرياضيات
-    </footer>
-
-    <script>
-        (function () {
-            const mem = {};
-            function getData(key, fallback) {
-                try {
-                    const v = window.localStorage.getItem(key);
-                    return v ? JSON.parse(v) : fallback;
-                } catch (e) {
-                    return mem[key] ? JSON.parse(mem[key]) : fallback;
-                }
-            }
-            function setData(key, val) {
-                const s = JSON.stringify(val);
-                mem[key] = s;
-                try { window.localStorage.setItem(key, s); } catch (e) {}
-            }
-            function getSess() {
-                try {
-                    const s = window.sessionStorage.getItem("eldeeb_sess");
-                    return s ? JSON.parse(s) : (mem["eldeeb_sess"] ? JSON.parse(mem["eldeeb_sess"]) : null);
-                } catch (e) {
-                    return mem["eldeeb_sess"] ? JSON.parse(mem["eldeeb_sess"]) : null;
-                }
-            }
-            function setSess(val) {
-                const s = JSON.stringify(val);
-                mem["eldeeb_sess"] = s;
-                try { window.sessionStorage.setItem("eldeeb_sess", s); } catch (e) {}
-            }
-            function clearSess() {
-                delete mem["eldeeb_sess"];
-                try { window.sessionStorage.removeItem("eldeeb_sess"); } catch (e) {}
-            }
-
-            const STUDENT_PASS = "2026";
-            const TEACHER_USER = "eldeeb";
-            const TEACHER_PASS = "eldeeb2026";
-
-            const initialLessons = [
-                {
-                    id: 1,
-                    title: "مقدمة في الدوال والعلاقات الرياضية",
-                    stage: "المرحلة الإعدادية",
-                    topic: "الجبر",
-                    notes: "تعريف الدالة، المجال والمجال المقابل، وتمثيل الدالة الخطية بيانياً.",
-                    q: "إذا كانت د(س) = ٢س + ٣ ، فإن د(٤) تساوي:",
-                    opts: ["٨", "١١", "٩"],
-                    ans: 1
-                },
-                {
-                    id: 2,
-                    title: "النسب المثلثية الأساسية للزاوية الحادة",
-                    stage: "المرحلة الإعدادية",
-                    topic: "حساب المثلثات",
-                    notes: "الجيب، جيب التمام، والظل في المثلث القائم الزاوية مع أمثلة محلولة.",
-                    q: "في المثلث القائم، جا(٣٠°) تساوي:",
-                    opts: ["٠.٥", "١", "٠.٨٦٦"],
-                    ans: 0
-                },
-                {
-                    id: 3,
-                    title: "الاتصال وقابلية الاشتقاق للدوال",
-                    stage: "المرحلة الثانوية",
-                    topic: "التفاضل",
-                    notes: "شروط اتصال دالة عند نقطة والربط بين الاتصال والاشتقاق.",
-                    q: "الدالة القابلة للاشتقاق عند نقطة تكون عندها:",
-                    opts: ["غير معرفة", "متصلة", "منفصلة"],
-                    ans: 1
-                }
-            ];
-
-            let lessons = getData("eldeeb_lessons_final", initialLessons);
-            let students = getData("eldeeb_students_final", []);
-            let isTeacher = false;
-            let currentLesson = null;
-
-            function save() {
-                setData("eldeeb_lessons_final", lessons);
-                setData("eldeeb_students_final", students);
-            }
-
-            function handleStudentLogin() {
-                const nameEl = document.getElementById("studentNameInput");
-                const phoneEl = document.getElementById("studentPhoneInput");
-                const stageEl = document.getElementById("studentStageInput");
-                const passEl = document.getElementById("studentPassInput");
-                const errEl = document.getElementById("studentAuthError");
-
-                const name = (nameEl.value || "").trim();
-                const phone = (phoneEl.value || "").trim();
-                const stage = stageEl.value;
-                const pass = (passEl.value || "").trim();
-
-                if (!name || !phone) {
-                    errEl.textContent = "من فضلك أدخل اسم الطالب ورقم الهاتف.";
-                    errEl.classList.remove("hidden");
-                    return;
-                }
-                if (pass !== STUDENT_PASS) {
-                    errEl.textContent = "كلمة المرور غير صحيحة (الكود الصحيح: 2026).";
-                    errEl.classList.remove("hidden");
-                    return;
-                }
-
-                const today = new Date().toLocaleDateString("ar-EG");
-                let st = students.find(function (x) { return x.phone === phone; });
-                if (!st) {
-                    st = { name: name, phone: phone, stage: stage, lastLogin: today, done: [] };
-                    students.push(st);
-                } else {
-                    st.name = name;
-                    st.stage = stage;
-                    st.lastLogin = today;
-                }
-
-                save();
-                setSess({ role: "student", phone: phone });
-                errEl.classList.add("hidden");
-                document.getElementById("studentAuthGate").classList.add("hidden");
-                renderAll();
-            }
-
-            function handleTeacherLogin() {
-                const u = (document.getElementById("teacherUsernameInput").value || "").trim();
-                const p = (document.getElementById("teacherPassInput").value || "").trim();
-                const errEl = document.getElementById("teacherAuthError");
-
-                if (u === TEACHER_USER && p === TEACHER_PASS) {
-                    isTeacher = true;
-                    setSess({ role: "teacher" });
-                    errEl.classList.add("hidden");
-                    document.getElementById("passwordModal").classList.add("hidden");
-                    document.getElementById("studentAuthGate").classList.add("hidden");
-                    document.getElementById("teacherDashboard").classList.remove("hidden");
-                    renderAll();
-                } else {
-                    errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
-                    errEl.classList.remove("hidden");
-                }
-            }
-
-            function renderStudents() {
-                const tbody = document.getElementById("studentsTableBody");
-                if (!students.length) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">لا يوجد طلاب مسجلون بعد.</td></tr>';
-                    return;
-                }
-                tbody.innerHTML = students.map(function (s) {
-                    return '<tr>' +
-                        '<td style="font-weight:700;">' + s.name + '</td>' +
-                        '<td>' + s.phone + '</td>' +
-                        '<td>' + s.stage + '</td>' +
-                        '<td>' + s.lastLogin + '</td>' +
-                        '<td style="font-weight:800;color:#1e3a8a;">' + s.done.length + ' / ' + lessons.length + '</td>' +
-                        '</tr>';
-                }).join("");
-            }
-
-            function renderLessons(filterStage) {
-                const stage = filterStage || "الكل";
-                const grid = document.getElementById("lessonsGrid");
-                const list = stage === "الكل" ? lessons : lessons.filter(function (l) { return l.stage === stage; });
-
-                document.getElementById("lessonsCountDisplay").textContent = lessons.length;
-                document.getElementById("studentsCountDisplay").textContent = students.length;
-
-                if (!list.length) {
-                    grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">لا توجد دروس في هذا القسم.</div>';
-                    return;
-                }
-
-                grid.innerHTML = list.map(function (l) {
-                    return '<div class="card">' +
-                        '<div>' +
-                        '<div class="tags"><span class="tag-blue">' + l.stage + '</span><span class="tag-gold">' + l.topic + '</span></div>' +
-                        '<h4 style="margin:0 0 8px;font-size:17px;font-weight:900;">' + l.title + '</h4>' +
-                        '<p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">' + l.notes + '</p>' +
-                        '</div>' +
-                        '<div style="margin-top:16px;padding-top:12px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;">' +
-                        '<button type="button" class="btn-blue open-lesson-btn" data-id="' + l.id + '">ابدأ الدرس والاختبار</button>' +
-                        (isTeacher ? '<button type="button" class="del-lesson-btn" data-id="' + l.id + '" style="background:none;border:none;color:#dc2626;font-weight:800;font-size:12px;cursor:pointer;">حذف</button>' : '') +
-                        '</div>' +
-                        '</div>';
-                }).join("");
-
-                document.querySelectorAll(".open-lesson-btn").forEach(function (btn) {
-                    btn.addEventListener("click", function () {
-                        openLesson(Number(btn.getAttribute("data-id")));
-                    });
-                });
-
-                document.querySelectorAll(".del-lesson-btn").forEach(function (btn) {
-                    btn.addEventListener("click", function () {
-                        const id = Number(btn.getAttribute("data-id"));
-                        lessons = lessons.filter(function (item) { return item.id !== id; });
-                        save();
-                        renderAll();
-                    });
-                });
-            }
-
-            function openLesson(id) {
-                const l = lessons.find(function (item) { return item.id === id; });
-                if (!l) return;
-                currentLesson = l;
-
-                document.getElementById("lessonModalBadge").textContent = l.stage + " • " + l.topic;
-                document.getElementById("lessonModalTitle").textContent = l.title;
-                document.getElementById("lessonModalNotes").textContent = l.notes;
-                document.getElementById("quizQuestionText").textContent = l.q;
-
-                const resEl = document.getElementById("quizResultText");
-                resEl.classList.add("hidden");
-
-                const optsBox = document.getElementById("quizOptionsBox");
-                optsBox.innerHTML = l.opts.map(function (opt, idx) {
-                    return '<button type="button" class="quiz-opt" data-idx="' + idx + '" style="text-align:right;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700;font-size:13px;cursor:pointer;">' +
-                        (idx + 1) + ') ' + opt +
-                        '</button>';
-                }).join("");
-
-                optsBox.querySelectorAll(".quiz-opt").forEach(function (b) {
-                    b.addEventListener("click", function () {
-                        const chosen = Number(b.getAttribute("data-idx"));
-                        resEl.classList.remove("hidden");
-                        if (chosen === l.ans) {
-                            resEl.style.background = "#dcfce7";
-                            resEl.style.color = "#166534";
-                            resEl.textContent = "ممتاز! إجابة صحيحة.";
-                            const sess = getSess();
-                            if (sess && sess.role === "student") {
-                                const st = students.find(function (s) { return s.phone === sess.phone; });
-                                if (st && st.done.indexOf(l.id) === -1) {
-                                    st.done.push(l.id);
-                                    save();
-                                    renderAll();
-                                }
-                            }
-                        } else {
-                            resEl.style.background = "#fee2e2";
-                            resEl.style.color = "#991b1b";
-                            resEl.textContent = "إجابة غير صحيحة، حاول مرة أخرى.";
-                        }
-                    });
-                });
-
-                document.getElementById("lessonModal").classList.remove("hidden");
-            }
-
-            function renderAll() {
-                const sess = getSess();
-                const badge = document.getElementById("activeStudentBadge");
-                if (sess) {
-                    document.getElementById("studentAuthGate").classList.add("hidden");
-                    if (sess.role === "teacher") {
-                        isTeacher = true;
-                        document.getElementById("teacherDashboard").classList.remove("hidden");
-                        badge.textContent = "وضع المستر";
-                        badge.classList.remove("hidden");
-                    } else if (sess.role === "student") {
-                        const st = students.find(function (s) { return s.phone === sess.phone; });
-                        if (st) {
-                            badge.textContent = "الطالب: " + st.name + " (" + st.done.length + " اختبار)";
-                            badge.classList.remove("hidden");
-                        }
-                    }
-                }
-                renderLessons();
-                if (isTeacher) renderStudents();
-            }
-
-            document.getElementById("studentLoginBtn").addEventListener("click", handleStudentLogin);
-            document.getElementById("teacherLoginSubmitBtn").addEventListener("click", handleTeacherLogin);
-
-            document.getElementById("openTeacherBtn").addEventListener("click", function () {
-                document.getElementById("passwordModal").classList.remove("hidden");
-            });
-            document.getElementById("headerTeacherBtn").addEventListener("click", function () {
-                document.getElementById("passwordModal").classList.remove("hidden");
-            });
-            document.getElementById("closeTeacherModalBtn").addEventListener("click", function () {
-                document.getElementById("passwordModal").classList.add("hidden");
-            });
-            document.getElementById("closeDashboardBtn").addEventListener("click", function () {
-                document.getElementById("teacherDashboard").classList.add("hidden");
-            });
-            document.getElementById("closeLessonModalBtn").addEventListener("click", function () {
-                document.getElementById("lessonModal").classList.add("hidden");
-            });
-
-            document.getElementById("logoutBtn").addEventListener("click", function () {
-                clearSess();
-                isTeacher = false;
-                document.getElementById("teacherDashboard").classList.add("hidden");
-                document.getElementById("activeStudentBadge").classList.add("hidden");
-                document.getElementById("studentAuthGate").classList.remove("hidden");
-            });
-
-            document.getElementById("addLessonForm").addEventListener("submit", function (e) {
-                e.preventDefault();
-                if (!isTeacher) return;
-                lessons.unshift({
-                    id: Date.now(),
-                    title: document.getElementById("lessonTitleInput").value.trim(),
-                    stage: document.getElementById("lessonStageInput").value,
-                    topic: document.getElementById("lessonTopicInput").value.trim(),
-                    notes: document.getElementById("lessonNotesInput").value.trim(),
-                    q: "سؤال مراجعة سريع على درس: " + document.getElementById("lessonTitleInput").value.trim(),
-                    opts: ["الاختيار الأول", "الاختيار الثاني", "الاختيار الثالث"],
-                    ans: 0
-                });
-                save();
-                e.target.reset();
-                renderAll();
-            });
-
-            document.querySelectorAll(".filter-btn").forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    renderLessons(btn.getAttribute("data-stage"));
-                });
-            });
-
-            renderAll();
-        })();
-    </script>
-</body>
-</html>
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+        .modal-box { background: #fff; border-radius: 22px; width: 100%; max-width: 560px; padding: 24px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .close-x { position: absolute; left: 16px; top: 14px; background: none; border: none; font-size: 22px; color: #6
