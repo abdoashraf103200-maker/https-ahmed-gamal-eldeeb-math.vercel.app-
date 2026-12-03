@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة المستر أحمد جمال الديب - أستاذ الرياضيات</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts (Tajawal) -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -20,54 +17,253 @@
             }
         }
     </script>
-    <style>body { font-family: 'Tajawal', sans-serif; }</style>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        .tab-active { background-color: #1e3a8a; color: #ffffff; }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <!-- Student Login Gate -->
+    <!-- بوابة دخول الطلاب -->
     <div id="studentAuthGate" class="fixed inset-0 bg-slate-950/90 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl w-full max-w-md p-6 md:p-8 shadow-2xl text-center border-4 border-amber-500/30">
             <div class="bg-amber-100 text-amber-700 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
                 <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <h2 class="text-2xl font-black text-primary mb-1">منصة المستر أحمد جمال الديب</h2>
-            <p class="text-xs text-slate-500 mb-6">أدخل بياناتك وكلمة المرور الخاصة لدخول المنصة</p>
+            <p class="text-xs text-slate-500 mb-6">سجّل بياناتك وكود الدخول الخاص بالمنصة</p>
             <div class="space-y-3">
                 <input type="text" id="studentNameInput" placeholder="اسم الطالب الرباعي..." class="w-full p-3 text-sm border-2 rounded-xl outline-none focus:border-amber-500 text-center font-bold">
                 <input type="tel" id="studentPhoneInput" placeholder="رقم الهاتف (واتساب)..." class="w-full p-3 text-sm border-2 rounded-xl outline-none focus:border-amber-500 text-center font-bold">
-                <input type="password" id="studentPassInput" placeholder="كلمة المرور السرية (2026)..." class="w-full p-3 text-sm border-2 rounded-xl outline-none focus:border-amber-500 text-center tracking-widest font-bold">
-                <button type="button" onclick="verifyAndRegisterStudent()" class="w-full bg-secondary hover:bg-amber-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg cursor-pointer mt-2">تسجيل الدخول للمنصة</button>
+                <select id="studentStageInput" class="w-full p-3 text-sm border-2 rounded-xl outline-none focus:border-amber-500 text-center font-bold bg-white">
+                    <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
+                    <option value="المرحلة الثانوية">المرحلة الثانوية</option>
+                </select>
+                <input type="password" id="studentPassInput" placeholder="كلمة المرور السرية..." class="w-full p-3 text-sm border-2 rounded-xl outline-none focus:border-amber-500 text-center tracking-widest font-bold">
+                <button type="button" onclick="verifyAndRegisterStudent()" class="w-full bg-secondary hover:bg-amber-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg cursor-pointer mt-2">
+                    تسجيل الدخول للمنصة
+                </button>
+            </div>
+            <p id="studentAuthError" class="hidden text-xs text-red-600 font-bold mt-3"></p>
+            <div class="mt-4 pt-3 border-t">
+                <button type="button" onclick="openPasswordModal()" class="text-xs font-bold text-primary hover:underline cursor-pointer">
+                    <i class="fa-solid fa-user-shield"></i> دخول لوحة تحكم المستر مباشرة
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Header -->
-    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3 space-x-reverse">
+    <!-- الشريط العلوي -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
                 <div class="bg-secondary text-white p-3 rounded-xl">
-                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    <i class="fa-solid fa-square-root-variable text-2xl"></i>
                 </div>
                 <div>
                     <h1 class="text-xl font-black">منصة المستر أحمد جمال الديب</h1>
                     <p class="text-xs text-amber-400">أستاذ الرياضيات</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
-                <button type="button" onclick="logoutStudent()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-3 py-2 rounded-lg text-xs font-bold border border-slate-700 transition cursor-pointer">
-                    <i class="fa-solid fa-rotate-right"></i> تسجيل خروج
-                </button>
-                <button type="button" onclick="openPasswordModal()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow transition cursor-pointer">
+            <div class="flex flex-wrap items-center gap-2">
+                <span id="activeStudentBadge" class="hidden bg-slate-800 text-slate-200 px-3 py-2 rounded-lg text-xs font-bold"></span>
+                <button type="button" onclick="openPasswordModal()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition cursor-pointer">
                     <i class="fa-solid fa-lock"></i> لوحة تحكم المستر
+                </button>
+                <button type="button" onclick="logoutUser()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-3 py-2 rounded-lg text-xs font-bold border border-slate-700 transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket"></i> خروج
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Teacher Special Login Modal -->
+    <!-- المحتوى الرئيسي -->
+    <main class="container mx-auto px-4 py-8 flex-grow space-y-8">
+        <!-- بانر ترحيبي وإحصائيات -->
+        <section class="bg-gradient-to-l from-primary to-slate-900 text-white rounded-3xl p-6 md:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+                <span class="inline-block bg-amber-500/20 text-amber-300 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">
+                    <i class="fa-solid fa-sparkles"></i> رياضيات بلا تعقيد — شرح، فيديو، واختبارات فورية
+                </span>
+                <h2 class="text-2xl md:text-4xl font-black leading-tight">
+                    أهلاً بك في منصة المستر <span class="text-amber-400">أحمد جمال الديب</span>
+                </h2>
+                <p class="text-sm md:text-base text-slate-200 leading-relaxed">
+                    شاهد محاضرات الشرح، اختبر فهمك فوراً بعد كل درس، وتابع درجاتك وتقدمك الدراسي في الجبر، الهندسة، التفاضل، وحساب المثلثات.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 min-w-[240px]">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
+                    <p class="text-xs text-amber-300 font-bold mb-1">الدروس</p>
+                    <p id="lessonsCountDisplay" class="text-3xl font-black text-white">0</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
+                    <p class="text-xs text-amber-300 font-bold mb-1">الطلاب</p>
+                    <p id="studentsCountDisplay" class="text-3xl font-black text-white">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة تحكم المستر (تظهر فقط للمستر بعد تسجيل الدخول) -->
+        <section id="teacherDashboard" class="hidden bg-white border-2 border-amber-500 rounded-3xl p-6 shadow-xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+                <div>
+                    <h3 class="text-xl font-black text-primary flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-secondary"></i> لوحة تحكم المستر أحمد جمال الديب
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">إدارة المحاضرات، متابعة الطلاب والدرجات، وتحديث كلمات المرور</p>
+                </div>
+                <button type="button" onclick="closeTeacherDashboard()" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-100 cursor-pointer">
+                    إغلاق اللوحة
+                </button>
+            </div>
+
+            <!-- تبويبات لوحة التحكم -->
+            <div class="flex flex-wrap gap-2 border-b pb-3">
+                <button type="button" id="tabBtnLessons" onclick="switchTeacherTab('lessons')" class="tab-active px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-plus-circle"></i> إضافة وإدارة الدروس
+                </button>
+                <button type="button" id="tabBtnStudents" onclick="switchTeacherTab('students')" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-users"></i> سجل الطلاب والدرجات
+                </button>
+                <button type="button" id="tabBtnSecurity" onclick="switchTeacherTab('security')" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-key"></i> إعدادات كلمات المرور والنسخ الاحتياطي
+                </button>
+            </div>
+
+            <!-- تبويب 1: إضافة درس جديد مع فيديو وسؤال اختبار -->
+            <div id="teacherTabLessons" class="space-y-4">
+                <form onsubmit="addNewLesson(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border">
+                    <input type="text" id="lessonTitleInput" required placeholder="عنوان الدرس..." class="p-3 text-sm border rounded-xl outline-none focus:border-primary bg-white">
+                    <select id="lessonStageInput" class="p-3 text-sm border rounded-xl outline-none focus:border-primary bg-white">
+                        <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
+                        <option value="المرحلة الثانوية">المرحلة الثانوية</option>
+                    </select>
+                    <input type="text" id="lessonTopicInput" required placeholder="الفرع (جبر، هندسة، تفاضل...)..." class="p-3 text-sm border rounded-xl outline-none focus:border-primary bg-white">
+                    <input type="url" id="lessonVideoInput" placeholder="رابط فيديو يوتيوب (اختياري)..." class="md:col-span-2 p-3 text-sm border rounded-xl outline-none focus:border-primary bg-white">
+                    <input type="text" id="lessonNotesInput" required placeholder="ملخص الدرس للطالب..." class="p-3 text-sm border rounded-xl outline-none focus:border-primary bg-white">
+
+                    <!-- سؤال اختبار تفاعلي مرفق بالدرس -->
+                    <div class="md:col-span-3 border-t pt-3 mt-1 space-y-3">
+                        <p class="text-xs font-black text-primary"><i class="fa-solid fa-circle-question text-secondary"></i> سؤال اختبار سريع على الدرس (اختيار من متعدد):</p>
+                        <input type="text" id="quizQuestionInput" required placeholder="اكتب سؤال الاختبار هنا..." class="w-full p-3 text-sm border rounded-xl outline-none focus:border-primary bg-white">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                            <input type="text" id="quizOpt0" required placeholder="الاختيار الأول" class="p-2.5 text-xs border rounded-xl bg-white">
+                            <input type="text" id="quizOpt1" required placeholder="الاختيار الثاني" class="p-2.5 text-xs border rounded-xl bg-white">
+                            <input type="text" id="quizOpt2" required placeholder="الاختيار الثالث" class="p-2.5 text-xs border rounded-xl bg-white">
+                            <select id="quizCorrectIdx" class="p-2.5 text-xs border rounded-xl bg-amber-50 font-bold">
+                                <option value="0">الإجابة الصحيحة: الأول</option>
+                                <option value="1">الإجابة الصحيحة: الثاني</option>
+                                <option value="2">الإجابة الصحيحة: الثالث</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="md:col-span-3 bg-primary hover:bg-blue-900 text-white font-bold rounded-xl p-3 text-sm transition cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> حفظ ونشر الدرس والاختبار
+                    </button>
+                </form>
+            </div>
+
+            <!-- تبويب 2: سجل الطلاب والنتائج -->
+            <div id="teacherTabStudents" class="hidden overflow-x-auto">
+                <table class="w-full text-right border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b">
+                            <th class="p-3">اسم الطالب</th>
+                            <th class="p-3">رقم الهاتف</th>
+                            <th class="p-3">المرحلة</th>
+                            <th class="p-3">آخر دخول</th>
+                            <th class="p-3">الاختبارات المجتازة</th>
+                            <th class="p-3">الحالة</th>
+                            <th class="p-3">إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody" class="divide-y"></tbody>
+                </table>
+            </div>
+
+            <!-- تبويب 3: الأمان والنسخ الاحتياطي -->
+            <div id="teacherTabSecurity" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 border rounded-2xl bg-slate-50 space-y-3">
+                    <h4 class="font-bold text-sm text-primary">تحديث كلمات المرور</h4>
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1">كود دخول الطلاب الجديد:</label>
+                        <input type="text" id="newStudentPassInput" class="w-full p-2.5 text-sm border rounded-xl bg-white font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 mb-1">كلمة مرور المستر الجديدة:</label>
+                        <input type="password" id="newTeacherPassInput" placeholder="اتركه فارغاً للإبقاء على الحالية" class="w-full p-2.5 text-sm border rounded-xl bg-white font-bold">
+                    </div>
+                    <button type="button" onclick="updateSecuritySettings()" class="bg-secondary text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                        حفظ التغييرات
+                    </button>
+                </div>
+                <div class="p-4 border rounded-2xl bg-slate-50 space-y-3">
+                    <h4 class="font-bold text-sm text-primary">النسخ الاحتياطي ونقل البيانات</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        يمكنك تصدير جميع الدروس وبيانات الطلاب ونتائج الاختبارات كملف احتياطي أو استيرادها في أي وقت.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="exportPlatformData()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-download"></i> تصدير نسخة احتياطية (JSON)
+                        </button>
+                        <label class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-slate-100">
+                            <i class="fa-solid fa-upload"></i> استيراد بيانات
+                            <input type="file" accept=".json" onchange="importPlatformData(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المحاضرات والشروحات -->
+        <section>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <h3 class="text-xl font-black text-primary flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-secondary"></i> المحاضرات والشروحات التفاعلية
+                </h3>
+                <div class="flex gap-2">
+                    <button type="button" onclick="filterLessons('الكل')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white cursor-pointer">الكل</button>
+                    <button type="button" onclick="filterLessons('المرحلة الإعدادية')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border hover:bg-slate-100 cursor-pointer">الإعدادية</button>
+                    <button type="button" onclick="filterLessons('المرحلة الثانوية')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border hover:bg-slate-100 cursor-pointer">الثانوية</button>
+                </div>
+            </div>
+            <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+    </main>
+
+    <!-- نافذة مشغل الدرس والاختبار التفاعلي -->
+    <div id="lessonPlayerModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl w-full max-w-2xl p-6 shadow-2xl relative my-8 space-y-5">
+            <button type="button" onclick="closeLessonModal()" class="absolute left-5 top-5 text-slate-400 hover:text-red-500 text-xl font-bold cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div>
+                <span id="modalLessonBadge" class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full"></span>
+                <h3 id="modalLessonTitle" class="text-xl font-black text-primary mt-2"></h3>
+                <p id="modalLessonNotes" class="text-sm text-slate-600 mt-1"></p>
+            </div>
+
+            <!-- مشغل الفيديو -->
+            <div id="modalVideoContainer" class="rounded-2xl overflow-hidden bg-slate-900 aspect-video flex items-center justify-center"></div>
+
+            <!-- الاختبار التفاعلي للدرس -->
+            <div id="modalQuizBox" class="bg-slate-50 border rounded-2xl p-4 space-y-3">
+                <h4 class="font-black text-sm text-primary"><i class="fa-solid fa-pen-to-square text-secondary"></i> اختبر فهمك للدرس:</h4>
+                <p id="modalQuizQuestion" class="text-sm font-bold text-slate-800"></p>
+                <div id="modalQuizOptions" class="space-y-2"></div>
+                <p id="modalQuizFeedback" class="hidden text-xs font-bold p-2.5 rounded-xl"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل دخول المستر -->
     <div id="passwordModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl relative">
-            <button type="button" onclick="closePasswordModal()" class="absolute left-4 top-4 text-slate-400 hover:text-red-500 text-xl font-bold cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" onclick="closePasswordModal()" class="absolute left-4 top-4 text-slate-400 hover:text-red-500 text-xl font-bold cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
             <div class="text-center mb-4">
                 <div class="bg-amber-100 text-amber-700 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
                     <i class="fa-solid fa-user-shield"></i>
@@ -76,226 +272,93 @@
             </div>
             <div class="space-y-3">
                 <input type="text" id="teacherUsernameInput" placeholder="اسم المستخدم..." class="w-full p-3 text-sm border rounded-xl outline-none text-center font-bold" value="eldeeb">
-                <input type="password" id="teacherPassInput" placeholder="كلمة المرور..." class="w-full p-3 text-sm border rounded-xl outline-none text-center tracking-widest" value="911200">
-                <button type="button" onclick="verifyTeacherCredentials()" class="w-full bg-primary hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">دخول اللوحة</button>
+                <input type="password" id="teacherPassInput" placeholder="كلمة المرور..." class="w-full p-3 text-sm border rounded-xl outline-none text-center font-bold">
+                <button type="button" onclick="verifyTeacherLogin()" class="w-full bg-primary hover:bg-blue-900 text-white font-bold py-3 rounded-xl text-sm transition cursor-pointer">
+                    دخول لوحة التحكم
+                </button>
+                <p id="teacherAuthError" class="hidden text-xs text-red-600 font-bold text-center"></p>
             </div>
         </div>
     </div>
 
-    <!-- Main Content -->
-    <main class="flex-grow container mx-auto px-4 py-8">
-        
-        <!-- Teacher Dashboard -->
-        <div id="teacherDashboard" class="hidden space-y-8 mb-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-slate-500 font-bold mb-1">إجمالي الطلاب المشتركين</p>
-                        <h4 id="studentCountBadge" class="text-3xl font-black text-primary">0</h4>
-                    </div>
-                    <div class="bg-blue-50 text-primary p-4 rounded-xl text-2xl">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-6 shadow-xl border border-amber-200">
-                <div class="flex flex-wrap justify-between items-center border-b pb-4 mb-4 gap-4">
-                    <h3 class="text-xl font-bold text-primary flex items-center gap-2">
-                        <i class="fa-solid fa-address-book text-amber-600"></i> كشف الطلاب المشتركين على المنصة
-                    </h3>
-                    <div class="flex items-center gap-3">
-                        <button type="button" onclick="exportStudentsToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow cursor-pointer">
-                            <i class="fa-solid fa-file-excel"></i> تحميل كشف Excel
-                        </button>
-                        <button type="button" onclick="clearStudentsRoster()" class="text-xs text-red-500 hover:text-red-700 font-bold flex items-center gap-1 cursor-pointer">
-                            <i class="fa-solid fa-trash-can"></i> مسح الكشف
-                        </button>
-                    </div>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-right">
-                        <thead class="bg-slate-100 text-slate-700 text-xs">
-                            <tr>
-                                <th class="p-3 rounded-r-lg">#</th>
-                                <th class="p-3">اسم الطالب</th>
-                                <th class="p-3">رقم الهاتف</th>
-                                <th class="p-3">تاريخ الدخول</th>
-                                <th class="p-3 rounded-l-lg text-center">مراسلة واتساب</th>
-                            </tr>
-                        </thead>
-                        <tbody id="studentRosterTable" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
+    <!-- التذييل -->
+    <footer class="bg-slate-900 text-slate-300 py-5 mt-12 text-center text-xs">
+        <div class="container mx-auto px-4">
+            جميع الحقوق محفوظة © 2026 — منصة المستر أحمد جمال الديب لأستاذ الرياضيات
         </div>
-
-        <!-- Lectures Section -->
-        <section id="lectures" class="mb-14">
-            <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
-                <div>
-                    <h3 class="text-2xl font-black text-primary">المذكرات والمراجعات</h3>
-                    <p class="text-xs text-slate-500">تحميل مباشر لأحدث ملازم وملخصات الرياضيات</p>
-                </div>
-                <div>
-                    <select id="filterGrade" onchange="renderLectures()" class="text-xs border p-2.5 rounded-lg bg-white shadow-sm outline-none font-bold text-primary">
-                        <option value="all" selected>عرض كل المذكرات والمراحل</option>
-                        <option value="الصف الثالث الابتدائي">الصف الثالث الابتدائي</option>
-                        <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
-                        <option value="الصف الثاني الثانوي">ثانية ثانوي</option>
-                        <option value="الصف الثالث الثانوي علمي">ثالثة ثانوي (علمي)</option>
-                        <option value="الصف الأول الإعدادي">أولى إعدادي</option>
-                    </select>
-                </div>
-            </div>
-            <div id="lecturesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-white py-6 text-center text-xs border-t border-slate-800">
-        <p>جميع الحقوق محفوظة للمستر أحمد جمال الديب © 2026 | تواصل: 01003463252</p>
     </footer>
 
-    <!-- JavaScript -->
     <script>
-        const STUDENT_PASSWORD = "2026";
-        const MASTER_USERNAME = "eldeeb"; 
-        const MASTER_PASSWORD = "911200";
+        const STORAGE_KEYS = {
+            LESSONS: "eldeeb_lessons_v2",
+            STUDENTS: "eldeeb_students_v2",
+            SESSION: "eldeeb_session_v2",
+            CONFIG: "eldeeb_config_v2"
+        };
 
-        // قائمة المذكرات شاملة الملف الجديد
-        const defaultLectures = [
-            { id: 1, title: 'امتحان شامل رياضيات - الصف الثالث الابتدائي', grade: 'الصف الثالث الابتدائي', url: 'https://drive.google.com/file/d/1kb9JkqjKsZ_Rq2erDAtg0SLDGYTPI2r6/view?usp=drivesdk' },
-            { id: 2, title: 'اختبار شامل مقرر أكتوبر - الصف الأول الثانوي', grade: 'الصف الأول الثانوي', url: 'https://drive.google.com/file/d/1ofsVOvUYXxZQll-g3ElWE6RMYzIIARj9/view?usp=drivesdk' }
+        const defaultConfig = {
+            studentPassHash: btoa("2026"),
+            studentPassPlain: "2026",
+            teacherUser: "eldeeb",
+            teacherPassHash: btoa("eldeeb2026")
+        };
+
+        const defaultLessons = [
+            {
+                id: 101,
+                title: "مقدمة في الدوال والعلاقات الرياضية",
+                stage: "المرحلة الإعدادية",
+                topic: "الجبر",
+                videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                notes: "تعريف الدالة، المجال والمجال المقابل، وتمثيل الدالة الخطية بيانياً.",
+                quiz: {
+                    question: "إذا كانت د(س) = ٢س + ٣ ، فإن د(٤) تساوي:",
+                    options: ["٨", "١١", "٩"],
+                    correctIndex: 1
+                }
+            },
+            {
+                id: 102,
+                title: "النسب المثلثية الأساسية للزاوية الحادة",
+                stage: "المرحلة الإعدادية",
+                topic: "حساب المثلثات",
+                videoUrl: "",
+                notes: "الجيب، جيب التمام، والظل في المثلث القائم الزاوية مع أمثلة محلولة.",
+                quiz: {
+                    question: "في المثلث القائم، جا(٣٠°) تساوي:",
+                    options: ["٠.٥", "١", "٠.٨٦٦"],
+                    correctIndex: 0
+                }
+            },
+            {
+                id: 103,
+                title: "الاتصال وقابلية الاشتقاق للدوال",
+                stage: "المرحلة الثانوية",
+                topic: "التفاضل",
+                videoUrl: "",
+                notes: "شروط اتصال دالة عند نقطة والربط بين الاتصال والاشتقاق.",
+                quiz: {
+                    question: "إذا كانت الدالة قابلة للاشتقاق عند نقطة فإنها تكون عند هذه النقطة:",
+                    options: ["غير معرفة", "متصلة دائماً", "منفصلة"],
+                    correctIndex: 1
+                }
+            }
         ];
-        localStorage.setItem('eldeeb_lectures', JSON.stringify(defaultLectures));
 
-        (function checkAndInit() {
-            const isStudentLoggedIn = localStorage.getItem('eldeeb_student_logged');
-            const gate = document.getElementById('studentAuthGate');
-            if (!isStudentLoggedIn && gate) gate.style.display = 'flex'; 
-            else if (gate) gate.style.display = 'none';
-        })();
+        let config = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || defaultConfig;
+        let lessons = JSON.parse(localStorage.getItem(STORAGE_KEYS.LESSONS)) || defaultLessons;
+        let students = JSON.parse(localStorage.getItem(STORAGE_KEYS.STUDENTS)) || [];
+        let isTeacherAuthenticated = false;
+        let activeLessonId = null;
 
-        window.addEventListener('DOMContentLoaded', () => { renderLectures(); });
-
-        function logoutStudent() {
-            localStorage.removeItem('eldeeb_student_logged');
-            location.reload();
+        function saveAll() {
+            localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(config));
+            localStorage.setItem(STORAGE_KEYS.LESSONS, JSON.stringify(lessons));
+            localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
         }
 
         function verifyAndRegisterStudent() {
-            const name = document.getElementById('studentNameInput').value.trim();
-            const phone = document.getElementById('studentPhoneInput').value.trim();
-            const pass = document.getElementById('studentPassInput').value.trim();
-
-            if (!name || !phone) { alert("برجاء كتابة الاسم ورقم الهاتف أولاً."); return; }
-            if (pass !== STUDENT_PASSWORD) { alert("كلمة المرور غير صحيحة! الباسورد هو 2026"); return; }
-
-            let students = JSON.parse(localStorage.getItem('eldeeb_students')) || [];
-            students.push({ id: Date.now(), name, phone, date: new Date().toLocaleString('ar-EG') });
-            localStorage.setItem('eldeeb_students', JSON.stringify(students));
-            localStorage.setItem('eldeeb_student_logged', 'true');
-
-            document.getElementById('studentAuthGate').style.display = 'none';
-            renderLectures();
-        }
-
-        function renderStudentRoster() {
-            const rosterTable = document.getElementById('studentRosterTable');
-            const countBadge = document.getElementById('studentCountBadge');
-            const students = JSON.parse(localStorage.getItem('eldeeb_students')) || [];
-            if (countBadge) countBadge.innerText = students.length;
-            if (!rosterTable) return;
-
-            rosterTable.innerHTML = '';
-            if (students.length === 0) {
-                rosterTable.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-400">لا يوجد طلاب مسجلون حتى الآن.</td></tr>';
-                return;
-            }
-
-            students.slice().reverse().forEach((st, idx) => {
-                let cleanPhone = st.phone.replace(/\D/g, '');
-                if (cleanPhone.startsWith('0')) cleanPhone = '2' + cleanPhone;
-                rosterTable.innerHTML += `
-                    <tr class="hover:bg-slate-50">
-                        <td class="p-3 font-bold text-slate-400">${students.length - idx}</td>
-                        <td class="p-3 font-bold text-slate-800">${st.name}</td>
-                        <td class="p-3 text-slate-600 font-mono">${st.phone}</td>
-                        <td class="p-3 text-xs text-slate-400">${st.date}</td>
-                        <td class="p-3 text-center">
-                            <a href="https://wa.me/${cleanPhone}?text=${encodeURIComponent('أهلاً بك يا ' + st.name + ' على منصة المستر أحمد جمال الديب')}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white p-2 rounded-lg text-xs inline-flex items-center gap-1">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> مراسلة
-                            </a>
-                        </td>
-                    </tr>`;
-            });
-        }
-
-        function exportStudentsToExcel() {
-            const students = JSON.parse(localStorage.getItem('eldeeb_students')) || [];
-            if (students.length === 0) { alert("لا توجد بيانات طلاب للتصدير حالياً."); return; }
-            let csvContent = "\uFEFF" + "مسلسل,اسم الطالب,رقم الهاتف,تاريخ الدخول\n";
-            students.forEach((st, index) => { csvContent += `${index + 1},"${st.name}","${st.phone}","${st.date}"\n`; });
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `كشف_طلاب_منصة_الديب.csv`;
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        }
-
-        function clearStudentsRoster() {
-            if (confirm("هل أنت متأكد من مسح كشف الطلاب؟")) {
-                localStorage.removeItem('eldeeb_students');
-                renderStudentRoster();
-            }
-        }
-
-        function openPasswordModal() { document.getElementById('passwordModal').classList.remove('hidden'); }
-        function closePasswordModal() { document.getElementById('passwordModal').classList.add('hidden'); }
-
-        function verifyTeacherCredentials() {
-            let user = document.getElementById('teacherUsernameInput').value.trim();
-            let pass = document.getElementById('teacherPassInput').value.trim();
-            if (user === MASTER_USERNAME && pass === MASTER_PASSWORD) {
-                closePasswordModal();
-                localStorage.setItem('eldeeb_student_logged', 'true');
-                const dash = document.getElementById('teacherDashboard');
-                dash.classList.remove('hidden');
-                renderStudentRoster();
-                window.scrollTo({ top: dash.offsetTop - 100, behavior: 'smooth' });
-            } else { alert("بيانات الدخول غير صحيحة!"); }
-        }
-
-        function renderLectures() {
-            const container = document.getElementById('lecturesContainer');
-            if (!container) return;
-            const filter = document.getElementById('filterGrade').value;
-            const lectures = JSON.parse(localStorage.getItem('eldeeb_lectures')) || [];
-            container.innerHTML = '';
-            const filtered = filter === 'all' ? lectures : lectures.filter(l => l.grade === filter);
-
-            if (filtered.length === 0) {
-                container.innerHTML = '<div class="col-span-3 text-center py-8 text-slate-400 font-bold bg-white rounded-2xl border">لا توجد مذكرات متاحة لهذه المرحلة حالياً.</div>';
-                return;
-            }
-
-            filtered.forEach(lec => {
-                container.innerHTML += `
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs bg-blue-50 text-primary font-bold px-2.5 py-1 rounded-md mb-3 inline-block">${lec.grade}</span>
-                            <h4 class="font-bold text-slate-800 text-lg mb-2">${lec.title}</h4>
-                        </div>
-                        <div class="pt-4 border-t flex justify-between items-center mt-4">
-                            <a href="${lec.url}" target="_blank" class="bg-primary hover:bg-blue-900 text-white text-xs px-4 py-2.5 rounded-lg font-bold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-download"></i> تحميل أو عرض المذكرة
-                            </a>
-                        </div>
-                    </div>`;
-            });
-        }
-    </script>
-</body>
-</html>
+            const name = document.getElementById("studentNameInput").value.trim();
+            const phone = document.getElementById("studentPhoneInput").value.trim();
+            const stage = document.getElementById("studentStageInput").value;
+            const pass
