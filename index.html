@@ -9,7 +9,6 @@
     body { margin: 0; background: #f8fafc; color: #0f172a; min-height: 100vh; }
     .hidden { display: none !important; }
 
-    /* بوابة الدخول */
     #authScreen {
       position: fixed;
       inset: 0;
@@ -58,7 +57,6 @@
     .btn-main:hover { background: #b45309; }
     .err { color: #dc2626; font-size: 12px; font-weight: 800; margin-top: 10px; }
 
-    /* الهيدر والمحتوى */
     header {
       background: #0f172a;
       color: #fff;
@@ -94,7 +92,6 @@
     }
     .container { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
 
-    /* لوحة المستر */
     .admin-panel {
       background: #fff;
       border: 2px solid #f59e0b;
@@ -116,9 +113,19 @@
       font-size: 13px;
       font-weight: 700;
       text-align: right;
+      background: #fff;
+    }
+    .btn-reset {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    /* التبويبات والبطاقات */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .tab-btn {
       padding: 9px 15px;
@@ -156,7 +163,412 @@
     .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 900; }
     .card p { margin: 0 0 12px; font-size: 13px; color: #475569; line-height: 1.6; }
 
-    /* أزرار الملفات والطباعة */
-    .file-actions {
-      display: flex;
-      gap
+    .file-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .btn-pdf {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: #dc2626;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 0;
+    }
+    .btn-print {
+      flex: 1;
+      background: #15803d;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 0;
+    }
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .q-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+    .q-title { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+    .choice {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .choice:hover { background: #eff6ff; }
+    .res { font-size: 12px; font-weight: 800; margin-top: 6px; }
+
+    #printSheet { display: none; }
+    @media print {
+      @page { size: A4; margin: 15mm; }
+      #authScreen, header, main { display: none !important; }
+      #printSheet { display: block !important; background: #fff; color: #0f172a; padding: 10px; width: 100%; }
+      .p-head { border-bottom: 2px solid #1e3a8a; padding-bottom: 10px; margin-bottom: 16px; }
+      .p-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 14px; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="printSheet"></div>
+
+  <div id="authScreen">
+    <form id="authForm" class="auth-box">
+      <h1>منصة المستر أحمد جمال الديب</h1>
+      <p>أستاذ الرياضيات والإحصاء — كود الدخول: <strong>2026</strong></p>
+      <input id="nameInput" type="text" class="inp" placeholder="اسم الطالب" required />
+      <input id="phoneInput" type="tel" class="inp" placeholder="رقم الهاتف" required />
+      <input id="passInput" type="password" class="inp" placeholder="كلمة المرور (2026)" required />
+      <button id="enterBtn" type="submit" class="btn-main">دخول المنصة</button>
+      <div id="errBox" class="err hidden"></div>
+    </form>
+  </div>
+
+  <header>
+    <div>
+      <span class="brand-title">منصة المستر أحمد جمال الديب</span>
+      <span id="studentGreet" class="brand-sub"></span>
+    </div>
+    <div class="header-actions">
+      <button id="teacherModeBtn" type="button" class="btn-teacher">لوحة المستر (إضافة مذكرات)</button>
+      <button id="exitBtn" type="button" class="btn-out">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="adminPanel" class="admin-panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="color:#1e3a8a;font-size:15px;">إضافة مذكرة جديدة مع رابط PDF (Google Drive أو رابط مباشر)</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="resetDefaultBtn" type="button" class="btn-reset">استعادة المذكرات الافتراضية</button>
+          <button id="closeAdminBtn" type="button" class="btn-out">إغلاق اللوحة</button>
+        </div>
+      </div>
+      <form id="newLessonForm" class="admin-grid">
+        <input id="fTitle" type="text" class="admin-inp" placeholder="عنوان المذكرة..." required />
+        <select id="fStage" class="admin-inp">
+          <option value="المرحلة الابتدائية">المرحلة الابتدائية</option>
+          <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
+          <option value="الثانوي الأدبي (إحصاء)">إحصاء 3 ثانوي</option>
+        </select>
+        <input id="fPdf" type="url" class="admin-inp" placeholder="رابط المذكرة PDF (https://drive.google.com/...)" />
+        <input id="fDesc" type="text" class="admin-inp" style="grid-column:1/-1;" placeholder="ملخص محتوى المذكرة..." required />
+        <input id="fQ" type="text" class="admin-inp" style="grid-column:1/-1;" placeholder="سؤال تدريبي على المذكرة..." required />
+        <input id="fOpt0" type="text" class="admin-inp" placeholder="الاختيار الأول" required />
+        <input id="fOpt1" type="text" class="admin-inp" placeholder="الاختيار الثاني" required />
+        <input id="fOpt2" type="text" class="admin-inp" placeholder="الاختيار الثالث" required />
+        <select id="fAns" class="admin-inp">
+          <option value="0">الإجابة الصحيحة: الأول</option>
+          <option value="1">الإجابة الصحيحة: الثاني</option>
+          <option value="2">الإجابة الصحيحة: الثالث</option>
+        </select>
+        <button type="submit" class="btn-main" style="grid-column:1/-1;padding:11px;">حفظ ونشر المذكرة</button>
+      </form>
+    </section>
+
+    <div id="stageTabs" class="tabs">
+      <button type="button" class="tab-btn active" data-stage="الكل">الكل</button>
+      <button type="button" class="tab-btn" data-stage="المرحلة الابتدائية">المرحلة الابتدائية</button>
+      <button type="button" class="tab-btn" data-stage="المرحلة الإعدادية">المرحلة الإعدادية</button>
+      <button type="button" class="tab-btn" data-stage="الثانوي الأدبي (إحصاء)">إحصاء 3 ثانوي</button>
+    </div>
+
+    <div id="lessonsList" class="grid"></div>
+  </main>
+
+  <script>
+    (function () {
+      var PASS_CODE = "2026";
+      var TEACHER_PASS = "eldeeb2026";
+      var STORAGE_KEY = "eldeeb_notes_v2";
+      var selectedStage = "الكل";
+      var isAdmin = false;
+
+      var defaultLessons = [
+        {
+          id: 1,
+          stage: "المرحلة الابتدائية",
+          title: "رابعة ابتدائي — القيمة المكانية والتقريب (الترم الأول ٢٠٢٦)",
+          desc: "مراجعة القيمة المكانية وقيمة الرقم وتقريب الأعداد الكبيرة حتى المليارات.",
+          pdfUrl: "",
+          q: "العدد ٥,٤٨٢,٩١٠ مقرباً لأقرب مليون يساوي:",
+          options: ["٥,٠٠٠,٠٠٠", "٥,٥٠٠,٠٠٠", "٦,٠٠٠,٠٠٠"],
+          correct: 0
+        },
+        {
+          id: 2,
+          stage: "المرحلة الابتدائية",
+          title: "سادسة ابتدائي — القيمة المطلقة والمعادلات (الترم الأول ٢٠٢٦)",
+          desc: "تدريبات على خط الأعداد والقيمة المطلقة وحل المعادلات الجبرية البسيطة.",
+          pdfUrl: "",
+          q: "القيمة المطلقة للعدد |-٩| تساوي:",
+          options: ["-٩", "٩", "٠"],
+          correct: 1
+        },
+        {
+          id: 3,
+          stage: "المرحلة الإعدادية",
+          title: "الجبر — الدوال الخطية والتربيعية",
+          desc: "إيجاد قيمة الدالة بالتعويض المباشر وحل التمارين الأساسية.",
+          pdfUrl: "",
+          q: "إذا كانت د(س) = ٣س - ٢ ، فإن د(٢) تساوي:",
+          options: ["٢", "٤", "٦"],
+          correct: 1
+        },
+        {
+          id: 4,
+          stage: "الثانوي الأدبي (إحصاء)",
+          title: "الإحصاء — المقاييس والاحتمالات (3 ثانوي أدبي)",
+          desc: "ملخص قوانين المدى والوسيط والارتباط والاحتمالات للثانوية العامة.",
+          pdfUrl: "",
+          q: "مجموع احتمالات جميع النواتج الممكنة لتجربة عشوائية يساوي:",
+          options: ["صفر", "١", "٢"],
+          correct: 1
+        }
+      ];
+
+      function getLessons() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (e) {}
+        return defaultLessons.slice();
+      }
+
+      function saveLessons(list) {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+
+      var lessons = getLessons();
+      var authScreen = document.getElementById("authScreen");
+      var authForm = document.getElementById("authForm");
+      var nameInput = document.getElementById("nameInput");
+      var phoneInput = document.getElementById("phoneInput");
+      var passInput = document.getElementById("passInput");
+      var errBox = document.getElementById("errBox");
+      var studentGreet = document.getElementById("studentGreet");
+      var exitBtn = document.getElementById("exitBtn");
+      var lessonsList = document.getElementById("lessonsList");
+      var adminPanel = document.getElementById("adminPanel");
+
+      function showError(msg) {
+        errBox.textContent = msg;
+        errBox.classList.remove("hidden");
+      }
+
+      function hideError() {
+        errBox.textContent = "";
+        errBox.classList.add("hidden");
+      }
+
+      function printLesson(item) {
+        var sheet = document.getElementById("printSheet");
+        sheet.innerHTML =
+          '<div class="p-head">' +
+            '<h2 style="margin:0;color:#1e3a8a;">منصة المستر أحمد جمال الديب — أستاذ الرياضيات والإحصاء</h2>' +
+            '<div style="font-size:13px;margin-top:4px;">' + item.stage + '</div>' +
+          '</div>' +
+          '<div class="p-box">' +
+            '<h3 style="margin:0 0 8px;">' + item.title + '</h3>' +
+            '<p style="margin:0;line-height:1.8;font-size:14px;">' + item.desc + '</p>' +
+          '</div>' +
+          '<div class="p-box">' +
+            '<strong>تدريب محلول:</strong>' +
+            '<p style="margin:8px 0;">' + item.q + '</p>' +
+            '<div>' + item.options.map(function (o, i) { return (i + 1) + ') ' + o; }).join(' &nbsp;&nbsp;|&nbsp;&nbsp; ') + '</div>' +
+          '</div>';
+        setTimeout(function () { window.print(); }, 60);
+      }
+
+      function loginUser(e) {
+        if (e) e.preventDefault();
+        var sName = (nameInput.value || "").trim();
+        var sPhone = (phoneInput.value || "").trim();
+        var sPass = (passInput.value || "").trim();
+        if (!sName || !sPhone) {
+          showError("من فضلك أدخل الاسم ورقم الهاتف.");
+          return;
+        }
+        if (sPass !== PASS_CODE) {
+          showError("كلمة المرور غير صحيحة (اكتب 2026).");
+          return;
+        }
+        hideError();
+        authScreen.classList.add("hidden");
+        studentGreet.textContent = "أهلاً " + sName + " (" + sPhone + ")";
+        renderLessons();
+      }
+
+      function renderLessons() {
+        var items = lessons.filter(function (item) {
+          return selectedStage === "الكل" || item.stage === selectedStage;
+        });
+
+        lessonsList.innerHTML = items.map(function (item) {
+          var cleanUrl = (item.pdfUrl || "").trim();
+          var pdfButtonHtml = cleanUrl
+            ? '<a href="' + cleanUrl + '" target="_blank" rel="noopener noreferrer" class="btn-pdf">فتح ملف PDF</a>'
+            : '<button type="button" class="btn-pdf no-link-btn">فتح ملف PDF</button>';
+
+          var optsHtml = item.options.map(function (opt, idx) {
+            return '<button type="button" class="choice" data-ans="' + item.correct + '" data-idx="' + idx + '">' + opt + '</button>';
+          }).join("");
+
+          var delHtml = isAdmin
+            ? '<button type="button" class="btn-del del-btn" data-id="' + item.id + '">حذف المذكرة</button>'
+            : '';
+
+          return '<div class="card">' +
+            '<div>' +
+              '<span class="tag">' + item.stage + '</span>' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.desc + '</p>' +
+              '<div class="file-actions">' +
+                pdfButtonHtml +
+                '<button type="button" class="btn-print print-btn" data-id="' + item.id + '">طباعة / حفظ PDF</button>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="q-box">' +
+                '<div class="q-title">' + item.q + '</div>' +
+                optsHtml +
+                '<div class="res"></div>' +
+              '</div>' +
+              delHtml +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        lessonsList.querySelectorAll(".no-link-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            alert("لم يتم ربط ملف PDF لهذه المذكرة بعد. أضف رابط Google Drive من (لوحة المستر) بالأعلى، أو اضغط (طباعة / حفظ PDF).");
+          });
+        });
+
+        lessonsList.querySelectorAll(".print-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = Number(btn.getAttribute("data-id"));
+            var found = lessons.find(function (x) { return x.id === id; });
+            if (found) printLesson(found);
+          });
+        });
+
+        lessonsList.querySelectorAll(".del-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = Number(btn.getAttribute("data-id"));
+            lessons = lessons.filter(function (x) { return x.id !== id; });
+            saveLessons(lessons);
+            renderLessons();
+          });
+        });
+
+        lessonsList.querySelectorAll(".choice").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var pick = Number(btn.getAttribute("data-idx"));
+            var right = Number(btn.getAttribute("data-ans"));
+            var res = btn.parentElement.querySelector(".res");
+            if (pick === right) {
+              res.style.color = "#15803d";
+              res.textContent = "إجابة صحيحة!";
+            } else {
+              res.style.color = "#dc2626";
+              res.textContent = "إجابة خاطئة، جرّب اختياراً آخر.";
+            }
+          });
+        });
+      }
+
+      authForm.addEventListener("submit", loginUser);
+
+      exitBtn.addEventListener("click", function () {
+        passInput.value = "";
+        studentGreet.textContent = "";
+        authScreen.classList.remove("hidden");
+      });
+
+      document.getElementById("teacherModeBtn").addEventListener("click", function () {
+        if (isAdmin) {
+          adminPanel.classList.toggle("hidden");
+          return;
+        }
+        var code = window.prompt("أدخل كلمة مرور المستر:");
+        if (code === TEACHER_PASS) {
+          isAdmin = true;
+          adminPanel.classList.remove("hidden");
+          renderLessons();
+        } else if (code !== null) {
+          alert("كلمة مرور المستر غير صحيحة.");
+        }
+      });
+
+      document.getElementById("closeAdminBtn").addEventListener("click", function () {
+        adminPanel.classList.add("hidden");
+      });
+
+      document.getElementById("resetDefaultBtn").addEventListener("click", function () {
+        lessons = defaultLessons.slice();
+        saveLessons(lessons);
+        renderLessons();
+        alert("تمت استعادة المذكرات الافتراضية بنجاح.");
+      });
+
+      document.getElementById("newLessonForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var item = {
+          id: Date.now(),
+          title: document.getElementById("fTitle").value.trim(),
+          stage: document.getElementById("fStage").value,
+          pdfUrl: document.getElementById("fPdf").value.trim(),
+          desc: document.getElementById("fDesc").value.trim(),
+          q: document.getElementById("fQ").value.trim(),
+          options: [
+            document.getElementById("fOpt0").value.trim(),
+            document.getElementById("fOpt1").value.trim(),
+            document.getElementById("fOpt2").value.trim()
+          ],
+          correct: Number(document.getElementById("fAns").value)
+        };
+        lessons.unshift(item);
+        saveLessons(lessons);
+        e.target.reset();
+        renderLessons();
+        alert("تمت إضافة المذكرة بنجاح.");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          selectedStage = tab.getAttribute("data-stage");
+          document.querySelectorAll(".tab-btn").forEach(function (t) {
+            t.classList.toggle("active", t === tab);
+          });
+          renderLessons();
+        });
+      });
+
+      renderLessons();
+    })();
+  </script>
+</body>
+</html>
