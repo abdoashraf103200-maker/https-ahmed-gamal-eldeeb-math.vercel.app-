@@ -256,7 +256,6 @@
   </header>
 
   <main class="container">
-    <!-- مربع كلمة مرور المستر داخل الصفحة -->
     <div id="teacherPassBox" class="teacher-pass-box hidden">
       <strong style="color:#92400e;font-size:13px;">أدخل كلمة مرور المستر (eldeeb2026):</strong>
       <input id="teacherPassField" type="password" class="admin-inp" style="max-width:220px;" placeholder="كلمة المرور..." />
@@ -305,7 +304,7 @@
     (function () {
       var PASS_CODE = "2026";
       var TEACHER_PASS = "eldeeb2026";
-      var STORAGE_KEY = "eldeeb_notes_v3";
+      var STORAGE_KEY = "eldeeb_notes_v4";
       var selectedStage = "الكل";
       var isAdmin = false;
 
@@ -313,22 +312,22 @@
         {
           id: 1,
           stage: "المرحلة الابتدائية",
+          title: "سادسة ابتدائي — مراجعة القيمة المطلقة والمعادلات والمقادير الجبرية (الترم الأول ٢٠٢٦)",
+          desc: "مذكرة تدريبات شاملة على القيمة المطلقة وحل المعادلات (مثل ٢س = ١٠) والمقادير الجبرية والمقارنة بين الأعداد النسبية.",
+          pdfUrl: "https://drive.google.com/file/d/1ABU5Dzr79hQfeBuY8ZEUGLNmqw7LSEYE/view?usp=drivesdk",
+          q: "إذا كان ٢س = ١٠ ، فإن قيمة س تساوي:",
+          options: ["٢", "٥", "٨"],
+          correct: 1
+        },
+        {
+          id: 2,
+          stage: "المرحلة الابتدائية",
           title: "رابعة ابتدائي — القيمة المكانية والتقريب (الترم الأول ٢٠٢٦)",
           desc: "مراجعة القيمة المكانية وقيمة الرقم وتقريب الأعداد الكبيرة حتى المليارات.",
           pdfUrl: "",
           q: "العدد ٥,٤٨٢,٩١٠ مقرباً لأقرب مليون يساوي:",
           options: ["٥,٠٠٠,٠٠٠", "٥,٥٠٠,٠٠٠", "٦,٠٠٠,٠٠٠"],
           correct: 0
-        },
-        {
-          id: 2,
-          stage: "المرحلة الابتدائية",
-          title: "سادسة ابتدائي — القيمة المطلقة والمعادلات (الترم الأول ٢٠٢٦)",
-          desc: "تدريبات على خط الأعداد والقيمة المطلقة وحل المعادلات الجبرية البسيطة.",
-          pdfUrl: "",
-          q: "القيمة المطلقة للعدد |-٩| تساوي:",
-          options: ["-٩", "٩", "٠"],
-          correct: 1
         },
         {
           id: 3,
