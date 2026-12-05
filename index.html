@@ -9,6 +9,7 @@
     body { margin: 0; background: #f8fafc; color: #0f172a; min-height: 100vh; }
     .hidden { display: none !important; }
 
+    /* بوابة الدخول */
     #authScreen {
       position: fixed;
       inset: 0;
@@ -57,6 +58,7 @@
     .btn-main:hover { background: #b45309; }
     .err { color: #dc2626; font-size: 12px; font-weight: 800; margin-top: 10px; }
 
+    /* الهيدر */
     header {
       background: #0f172a;
       color: #fff;
@@ -90,8 +92,9 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .container { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
 
+    /* لوحة المستر */
     .teacher-pass-box {
       background: #fffbeb;
       border: 2px solid #f59e0b;
@@ -127,6 +130,7 @@
       background: #fff;
     }
 
+    /* التبويبات */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .tab-btn {
       padding: 9px 15px;
@@ -140,7 +144,8 @@
     }
     .tab-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    /* البطاقات */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 28px; }
     .card {
       background: #fff;
       border: 1px solid #e2e8f0;
@@ -219,6 +224,45 @@
     .choice:hover { background: #eff6ff; }
     .res { font-size: 12px; font-weight: 800; margin-top: 6px; }
 
+    /* امتحان 3 ثانوي (20 سؤال) */
+    .exam-box {
+      background: #fff;
+      border: 2px solid #1e3a8a;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .exam-q {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .exam-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; }
+    .q-feedback { font-size: 12px; font-weight: 800; margin-top: 8px; }
+    .score-banner {
+      background: #eff6ff;
+      border: 2px solid #1e3a8a;
+      color: #1e3a8a;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      margin-top: 14px;
+      text-align: center;
+    }
+
     #printSheet { display: none; }
     @media print {
       @page { size: A4; margin: 15mm; }
@@ -294,17 +338,31 @@
       <button type="button" class="tab-btn active" data-stage="الكل">الكل</button>
       <button type="button" class="tab-btn" data-stage="المرحلة الابتدائية">المرحلة الابتدائية</button>
       <button type="button" class="tab-btn" data-stage="المرحلة الإعدادية">المرحلة الإعدادية</button>
-      <button type="button" class="tab-btn" data-stage="الثانوي الأدبي (إحصاء)">إحصاء 3 ثانوي</button>
+      <button type="button" class="tab-btn" data-stage="الثانوي الأدبي (إحصاء)">إحصاء 3 ثانوي (20 سؤال)</button>
     </div>
 
     <div id="lessonsList" class="grid"></div>
+
+    <!-- امتحان إحصاء ٣ ثانوي (الوحدة الأولى: الارتباط والانحدار - 20 سؤال) -->
+    <section id="statExamSection" class="exam-box hidden">
+      <div class="exam-header">
+        <div>
+          <h2 style="margin:0;color:#1e3a8a;font-size:18px;">امتحان إحصاء ٣ ثانوي (الوحدة الأولى: الارتباط والانحدار) - المستر أحمد جمال الديب</h2>
+          <div style="font-size:12px;color:#64748b;margin-top:4px;">20 سؤالاً تطبيقياً — اختر الإجابة ثم اضغط تسليم الامتحان لمعرفة درجتك والإجابات الصحيحة</div>
+        </div>
+        <button id="resetExamBtn" type="button" class="btn-out">إعادة ضبط الإجابات</button>
+      </div>
+      <div id="examQuestionsContainer"></div>
+      <button id="submitExamBtn" type="button" class="btn-main">تسليم الامتحان وحساب الدرجة</button>
+      <div id="examScoreBox" class="score-banner hidden"></div>
+    </section>
   </main>
 
   <script>
     (function () {
       var PASS_CODE = "2026";
       var TEACHER_PASS = "eldeeb2026";
-      var STORAGE_KEY = "eldeeb_notes_v4";
+      var STORAGE_KEY = "eldeeb_notes_v6";
       var selectedStage = "الكل";
       var isAdmin = false;
 
@@ -342,13 +400,36 @@
         {
           id: 4,
           stage: "الثانوي الأدبي (إحصاء)",
-          title: "الإحصاء — المقاييس والاحتمالات (3 ثانوي أدبي)",
-          desc: "ملخص قوانين المدى والوسيط والارتباط والاحتمالات للثانوية العامة.",
+          title: "احصاء ٣ ثانوي الوحدة الاولي فقط لا غير — الارتباط والانحدار",
+          desc: "امتحان إلكتروني من 20 سؤالاً على ارتباط بيرسون وسبيرمان ومعادلة خط الانحدار وخطأ التقدير.",
           pdfUrl: "",
-          q: "مجموع احتمالات جميع النواتج الممكنة لتجربة عشوائية يساوي:",
-          options: ["صفر", "١", "٢"],
+          q: "إذا كان معامل ارتباط بيرسون r = -0.88، فإن نوع العلاقة ودرجتها بين المتغيرين:",
+          options: ["علاقة طردية قوية", "علاقة عكسية قوية", "علاقة عكسية ضعيفة"],
           correct: 1
         }
+      ];
+
+      var examQuestions = [
+        { q: "إذا كان معامل الارتباط الخطي لـ بيرسون بين متغيرين يساوي r = -0.92، فإن نوع العلاقة ودرجتها بين المتغيرين تكون:", opts: ["طردية قوية", "عكسية قوية", "عكسية ضعيفة"], ans: 1 },
+        { q: "أي من القيم التالية تمثل أقوى ارتباط عكسي بين متغيرين س و ص؟", opts: ["-0.45", "-0.85", "-0.12"], ans: 1 },
+        { q: "في دراسة للعلاقة بين متغيرين س و ص لعدد ن = 10 مفردات، إذا كان مجـ س = 50، مجـ ص = 60، مجـ س ص = 360، مجـ س² = 310، مجـ ص² = 420، فإن معامل ارتباط بيرسون r يساوي:", opts: ["0.50", "1.00", "-0.80"], ans: 1 },
+        { q: "إذا كانت معادلة خط انحدار ص على س هي ص̂ = 3 + 0.5س، فإن معامل ارتباط بيرسون r بين س و ص يكون:", opts: ["موجباً دائماً", "سالباً دائماً", "صفراً دائماً"], ans: 0 },
+        { q: "إذا كان معامل ارتباط الرتب لـ سبيرمان بين متغيرين لـ 7 طلاب يساوي r_s = 0.5، فإن مجموع مربعات الفروق بين الرتب مجـ ف² يساوي:", opts: ["14", "28", "42"], ans: 1 },
+        { q: "عند حساب معامل ارتباط الرتب لـ سبيرمان لمتغيرين، إذا كان ترتيب قيم س عكس ترتيب قيم ص تماماً لـ 6 مفردات، فإن قيمة مجـ ف² تساوي:", opts: ["35", "70", "105"], ans: 1 },
+        { q: "إذا كانت معادلة خط انحدار ص على س هي ص̂ = 2.4 + 1.3س، وكانت القيمة الفعلية لـ ص عندما س = 4 هي 8.1، فإن مقدار خطأ التقدير يساوي:", opts: ["0.5", "7.6", "2.4"], ans: 0 },
+        { q: "إذا وقعت جميع نقط شكل الانتشار لمتغيرين على مستقيم واحد ميله سالب، فإن معامل ارتباط بيرسون r يساوي:", opts: ["1", "-1", "0"], ans: 1 },
+        { q: "إذا كانت معادلة خط انحدار ص على س هي ص̂ = أ + ب س، وكان مجـ س = 30، مجـ ص = 42، مجـ س ص = 240، مجـ س² = 190 لعدد ن = 6 قيم، فإن قيمة معامل الانحدار ب تساوي:", opts: ["0.50", "0.75", "1.20"], ans: 1 },
+        { q: "باستخدام بيانات السؤال السابق (ن = 6، مجـ س = 30، مجـ ص = 42، ب = 0.75)، فإن قيمة الثابت أ في معادلة خط الانحدار ص̂ = أ + ب س تساوي:", opts: ["2.50", "3.25", "4.00"], ans: 1 },
+        { q: "أي من النقاط التالية يمر بها دائماً خط انحدار ص على س المحسوب بطريقة المربعات الصغرى؟", opts: ["(0, 0)", "(س̄, ص̄)", "(1, 1)"], ans: 1 },
+        { q: "إذا كان الوسط الحسابي لقيم س هو س̄ = 8، والوسط الحسابي لقيم ص هو ص̄ = 15، ومعادلة خط انحدار ص على س هي ص̂ = أ + 1.5س، فإن قيمة أ تساوي:", opts: ["3", "12", "27"], ans: 0 },
+        { q: "في حساب معامل ارتباط الرتب لـ سبيرمان، إذا تكررت قيمة معينة في ترتيب المتغير س واحتلت الترتيبين الثالث والرابع، فإن الرتبة المخصصة لكل منهما تساوي:", opts: ["3", "3.5", "4"], ans: 1 },
+        { q: "إذا كان معامل التحديد بين متغيرين س و ص يساوي 0.64، وكانت العلاقة بينهما عكسية، فإن معامل ارتباط بيرسون r يساوي:", opts: ["0.80", "-0.80", "-0.64"], ans: 1 },
+        { q: "الميزة الأساسية لمعامل ارتباط الرتب لـ سبيرمان مقارنة بمعامل ارتباط بيرسون هي أنه:", opts: ["أدق في البيانات الكمية فقط", "يصلح للبيانات الوصفية والكمية معاً", "لا يتأثر بترتيب البيانات"], ans: 1 },
+        { q: "إذا كانت معادلة خط انحدار ص على س هي ص̂ = 12 - 0.8س، فإن مقدار التغير في القيمة التقديرية ص̂ عندما تزداد س بمقدار 5 وحدات هو:", opts: ["تزداد بمقدار 4 وحدات", "تتناقص بمقدار 4 وحدات", "تتناقص بمقدار 0.8 وحدة"], ans: 1 },
+        { q: "إذا كان مجـ (س - س̄)(ص - ص̄) = 36، ومجـ (س - س̄)² = 25، ومجـ (ص - ص̄)² = 64، فإن معامل ارتباط بيرسون r يساوي:", opts: ["0.75", "0.90", "0.60"], ans: 1 },
+        { q: "في أي معادلة انحدار لـ ص على س بطريقة المربعات الصغرى، فإن مجموع الفروق بين القيم الفعلية والقيم التقديرية مجـ (ص - ص̂) يساوي دائماً:", opts: ["0", "1", "ن"], ans: 0 },
+        { q: "إذا كانت معادلة خط انحدار ص على س هي ص̂ = 5 + 2س، ومعادلة خط انحدار س على ص هي س̂ = 1 + 0.32ص، فإن معامل ارتباط بيرسون r بين س و ص يساوي:", opts: ["0.64", "0.80", "1.00"], ans: 1 },
+        { q: "لـ 5 طلاب، كانت رتبهم في مادة الرياضيات (1, 3, 2, 5, 4) ورتبهم في مادة الإحصاء (2, 4, 1, 5, 3) على الترتيب، فإن قيمة معامل ارتباط الرتب لـ سبيرمان r_s تساوي:", opts: ["0.80", "0.90", "0.50"], ans: 0 }
       ];
 
       function getLessons() {
@@ -380,6 +461,7 @@
       var teacherPassBox = document.getElementById("teacherPassBox");
       var teacherPassField = document.getElementById("teacherPassField");
       var teacherPassErr = document.getElementById("teacherPassErr");
+      var statExamSection = document.getElementById("statExamSection");
 
       function showError(msg) {
         errBox.textContent = msg;
@@ -410,6 +492,31 @@
         setTimeout(function () { window.print(); }, 60);
       }
 
+      function renderExam() {
+        var container = document.getElementById("examQuestionsContainer");
+        container.innerHTML = examQuestions.map(function (item, idx) {
+          var radios = item.opts.map(function (opt, oIdx) {
+            return '<label style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #cbd5e1;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;">' +
+              '<input type="radio" name="eq_' + idx + '" value="' + oIdx + '" />' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join("");
+          return '<div class="exam-q">' +
+            '<div style="font-size:14px;font-weight:800;">س' + (idx + 1) + ': ' + item.q + '</div>' +
+            '<div class="exam-opts">' + radios + '</div>' +
+            '<div id="fb_' + idx + '" class="q-feedback hidden"></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function updateExamVisibility() {
+        if (selectedStage === "الثانوي الأدبي (إحصاء)" || selectedStage === "الكل") {
+          statExamSection.classList.remove("hidden");
+        } else {
+          statExamSection.classList.add("hidden");
+        }
+      }
+
       function loginUser(e) {
         if (e) e.preventDefault();
         var sName = (nameInput.value || "").trim();
@@ -427,6 +534,7 @@
         authScreen.classList.add("hidden");
         studentGreet.textContent = "أهلاً " + sName + " (" + sPhone + ")";
         renderLessons();
+        updateExamVisibility();
       }
 
       function renderLessons() {
@@ -571,10 +679,40 @@
             t.classList.toggle("active", t === tab);
           });
           renderLessons();
+          updateExamVisibility();
         });
       });
 
+      document.getElementById("submitExamBtn").addEventListener("click", function () {
+        var score = 0;
+        examQuestions.forEach(function (item, idx) {
+          var chosen = document.querySelector('input[name="eq_' + idx + '"]:checked');
+          var fb = document.getElementById("fb_" + idx);
+          var rightText = item.opts[item.ans];
+          if (chosen && Number(chosen.value) === item.ans) {
+            score += 1;
+            fb.style.color = "#15803d";
+            fb.textContent = "إجابة صحيحة (" + rightText + ")";
+          } else {
+            fb.style.color = "#dc2626";
+            fb.textContent = "إجابة خاطئة — الإجابة الصحيحة: " + rightText;
+          }
+          fb.classList.remove("hidden");
+        });
+        var box = document.getElementById("examScoreBox");
+        box.textContent = "نتيجتك في امتحان إحصاء ٣ ثانوي (الوحدة الأولى): " + score + " من " + examQuestions.length;
+        box.classList.remove("hidden");
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      document.getElementById("resetExamBtn").addEventListener("click", function () {
+        document.getElementById("examScoreBox").classList.add("hidden");
+        renderExam();
+      });
+
       renderLessons();
+      renderExam();
+      updateExamVisibility();
     })();
   </script>
 </body>
